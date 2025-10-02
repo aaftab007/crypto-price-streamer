@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package price.v1;
+
+message Empty {}
+
+message PriceUpdate {
+  string ticker = 1;
+  double price = 2;
+  int64 ts_ms = 3;
+}
+
+message AddTickerRequest { 
+  string ticker = 1; 
+}
+
+message RemoveTickerRequest { 
+  string ticker = 1; 
+}
+
+message ListTickersResponse { 
+  repeated string tickers = 1; 
+}
+
+service PriceService {
+  rpc Subscribe(Empty) returns (stream PriceUpdate);
+}
+
+service WatchlistService {
+  rpc AddTicker(AddTickerRequest) returns (Empty);
+  rpc RemoveTicker(RemoveTickerRequest) returns (Empty);
+  rpc List(Empty) returns (ListTickersResponse);
+}
+
+
